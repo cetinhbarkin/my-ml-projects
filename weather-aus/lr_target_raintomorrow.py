@@ -30,7 +30,7 @@ def main():
 
     raw_df = pd.read_csv(Path(__file__).parent / "weatherAUS.csv")
     
-    # print(raw_df.info())
+    print(raw_df.info())
 
     raw_df = raw_df.dropna(subset=['RainTomorrow']) #Dropping out arrays that has specific null variables.
 
