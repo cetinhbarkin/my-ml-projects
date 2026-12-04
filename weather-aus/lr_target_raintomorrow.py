@@ -5,18 +5,16 @@ import plotly.express as px
 import matplotlib
 import matplotlib.pyplot as plt
 import seaborn as sns
-from sklearn.linear_model import LinearRegression,LogisticRegression
-from sklearn.model_selection import train_test_split
-from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor
-from sklearn.metrics import accuracy_score,confusion_matrix
-from sklearn.preprocessing import OneHotEncoder, MinMaxScaler
+import plotly.graph_objects as go
+from sklearn.linear_model import LogisticRegression
+from sklearn.preprocessing import MinMaxScaler
 from sklearn.impute import SimpleImputer
-import joblib
+from pathlib import Path
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
 
 
 
-
-def graph1(dataFrame : pd.DataFrame, x_col : str ,color : str, y : str | None = None) -> px.Figure:
+def graph1(dataFrame : pd.DataFrame, x_col : str ,color : str, y : str | None = None) -> go.Figure:
     return px.histogram(dataFrame, x=x_col , title= "" , color= color,y= y)
 
 def get_column_types(train_inputs : pd.DataFrame) -> tuple[list[str] , list[str]]:
@@ -30,11 +28,11 @@ def main():
     matplotlib.rcParams['figure.figsize'] = (10, 6)
     matplotlib.rcParams['figure.facecolor'] = '#00000000'
 
-    raw_df = pd.read_csv(r"Weather AUS\weatherAUS.csv")
+    raw_df = pd.read_csv(Path(__file__).parent / "weatherAUS.csv")
     
     # print(raw_df.info())
 
-    raw_df = raw_df.dropna(subset=['RainToday','RainTomorrow']) #Dropping out arrays that has specific null variables.
+    raw_df = raw_df.dropna(subset=['RainTomorrow']) #Dropping out arrays that has specific null variables.
 
     #A way to split data to train-test-val
 
@@ -44,7 +42,9 @@ def main():
     #Another way - Split them by the time. - Past to future - 
 
     year = pd.to_datetime(raw_df.Date).dt.year  
-    train_df, test_df, val_df = raw_df[year < 2015] , raw_df[year == 2015] , raw_df[year > 2015]
+    train_df = raw_df[year < 2015]
+    val_df = raw_df[year == 2015]
+    test_df = raw_df[year > 2015]
 
     # graph1(raw_df,x_col="Date" , color="RainTomorrow").show()
 
@@ -54,7 +54,7 @@ def main():
 
     #Input and Target Columns
 
-    input_cols = raw_df.columns[1:-1] #Don't take Date because it is unnecessary and unrelevant with regessions and classifications,
+    input_cols = raw_df.drop(columns=["Date", "RainTomorrow"]).columns.tolist() #Don't take Date because it is unnecessary and unrelevant with regessions and classifications,
                                         #Also don't take the target column - RainTomorrow - in this case beacause this is what we want the model to guess.
 
     target_cols = "RainTomorrow"
@@ -69,7 +69,9 @@ def main():
 
     numerical_cols , categorical_cols = get_column_types(train_inputs= train_inputs)
 
-    #-------Imputing Missing Numeric Data--------
+    #-------Imputing Missing Numeric / Categorical Data--------
+
+    #----Numeric Data
 
     imputer = SimpleImputer(strategy="mean")
 
@@ -79,6 +81,29 @@ def main():
     val_inputs[numerical_cols] = imputer.transform(val_inputs[numerical_cols])
     test_inputs[numerical_cols] = imputer.transform(test_inputs[numerical_cols])
 
+    #----Categorical Data
+    
+    categorical_imputer = SimpleImputer(
+    strategy="most_frequent"
+    )
+
+    train_inputs[categorical_cols] = (
+        categorical_imputer.fit_transform(
+            train_inputs[categorical_cols]
+        )
+    )
+
+    val_inputs[categorical_cols] = (
+        categorical_imputer.transform(
+            val_inputs[categorical_cols]
+        )
+    )
+
+    test_inputs[categorical_cols] = (
+        categorical_imputer.transform(
+            test_inputs[categorical_cols]
+        )
+    )
     #----------Numeric Scaling----------
 
     scaler = MinMaxScaler()
@@ -89,6 +114,7 @@ def main():
     val_inputs[numerical_cols] = scaler.transform(val_inputs[numerical_cols])
     test_inputs[numerical_cols] = scaler.transform(test_inputs[numerical_cols])
 
+    
     #--------Categorical Encoder---------
 
     from sklearn.preprocessing import OneHotEncoder
@@ -118,7 +144,7 @@ def main():
 
     #--------Saving Processed Data to Disk
 
-    import pyarrow
+    # import pyarrow
 
     # train_inputs.to_parquet('train_inputs.parquet')
     # val_inputs.to_parquet('val_inputs.parquet')
@@ -169,7 +195,8 @@ def main():
 
     model = LogisticRegression(
         class_weight={"No": 1, "Yes": 1.25},
-        tol= 0.00005
+        max_iter=1000,
+        random_state=42
         )
     
     
@@ -178,14 +205,17 @@ def main():
     train_preds = model.predict(X_train) # Yes / No
 
     train_probs = model.predict_proba(X_train) # 0% to 100% , you can see if the model is certain about its predictions.
+    
 
     # print(accuracy_score(train_targets,train_preds))
 
     def predict_and_plot(model, inputs, targets, name=''):
         preds = model.predict(inputs)
 
-        accuracy = accuracy_score(targets, preds)
-        print(f"{name} accuracy: {accuracy * 100:.2f}%")
+        print(
+    f"{name} Accuracy: "
+    f"{accuracy_score(targets, preds) * 100:.2f}%"
+)
 
         labels = model.classes_                      # ['No', 'Yes']
         cf_norm = confusion_matrix(targets, preds, labels=labels, normalize='true')
@@ -208,24 +238,29 @@ def main():
 
         return preds
 
-    predict_and_plot(model,X_val,val_targets, 'Training' ) # 85.41%
-
-    predict_and_plot(model , X_test, test_targets, 'Test') #84.25%
+    predict_and_plot(model, X_val, val_targets, 'Validation')
+    test_preds = predict_and_plot(model, X_test, test_targets, 'Test')
+    print(classification_report(test_targets, test_preds))
 
 
     def random_guess(inputs):
-        return np.random.choice(["No", "Yes"], len(inputs))
+        rng = np.random.default_rng(42)
+
+        return rng.choice(
+            ["No", "Yes"],
+            size=len(inputs),
+            p=[0.5, 0.5]
+        )
 
     def all_no(inputs):
         return np.full(len(inputs), "No")
 
-    accuracy_score(test_targets,random_guess(X_test)) #Near 50%
+    print(f"Random guess (test): {accuracy_score(test_targets, random_guess(X_test)) * 100:.2f}%")
+    print(f"Always 'No' (test): {accuracy_score(test_targets, all_no(X_test)) * 100:.2f}%")
 
-    accuracy_score(test_targets,all_no(X_test)) #Near 77%
+    #It seems like this model did better than the "dumb" and "random" model
 
-    #It seems like this model did better than the "dumb" and "random" model!
-
-    #Making predictions on a single input
+    #------------Making predictions on a single input
 
     new_input = {'Date': '2021-06-19',
                 'Location': 'Katherine',
@@ -242,8 +277,8 @@ def main():
                 'WindSpeed3pm': 20.0,
                 'Humidity9am': 89.0,
                 'Humidity3pm': 58.0,
-                'Pressure9am': 50.8,
-                'Pressure3pm': 200.5,
+                'Pressure9am': 1000.8,
+                'Pressure3pm': 1000.5,
                 'Cloud9am': 8.0,
                 'Cloud3pm': 5.0,
                 'Temp9am': 25.7,
@@ -267,7 +302,13 @@ def main():
         new_input_df = encode_categoricals(new_input_df, encoder, categorical_cols, encoded_cols)
 
         X_new = new_input_df[numerical_cols + encoded_cols]
-        return model.predict(X_new)[0], float(model.predict_proba(X_new)[0][1])
+
+        yes_index = list(model.classes_).index("Yes")
+
+        probability = model.predict_proba(X_new)[0][yes_index]
+
+        return model.predict(X_new)[0], float(probability)        
+        # return model.predict(X_new)[0], float(model.predict_proba(X_new)[0][1])
 
     """
     print(
@@ -293,33 +334,3 @@ def main():
     #Saving and Loading Trained Models
 if __name__ == "__main__":
     main()
-
-#TODO: Might consider to do different type of imputing for the categorical data.
-
-#TODO: Might need to adjust LogisticRegression Parameters with gridSearchCV,
-# with essential parameters like C, class_weight, tol, max_iter and such.
-#Usage Guide:
-
-"""
-from sklearn.model_selection import GridSearchCV
-
-model = LogisticRegression(max_iter=2000)
-
-param_grid = {
-    "C": [0.01, 0.1, 1, 10, 100],
-    "solver": ["lbfgs", "liblinear"],
-    "class_weight": [None, "balanced"]
-}
-
-grid_search = GridSearchCV(
-    estimator=model,
-    param_grid=param_grid,
-    cv=5,
-    scoring="accuracy"
-)
-
-grid_search.fit(X_train, y_train)
-
-print(grid_search.best_params_)
-print(grid_search.best_score_)
-"""
