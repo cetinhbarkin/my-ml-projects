@@ -13,5 +13,8 @@ I will update this folder as long as I create models with datasets I've found.
 
 ## Requirements
 
+
 - Python 3
-- Modules -> pandas numpy plotly matplotlib seaborn scikit-learn
+- These modules is used in general -> pandas numpy plotly matplotlib seaborn scikit-learn 
+
+( NOTE: Please check the relevant folders' "README.md" file to see which requirements needed because of the module preferences I can make between each folder. )
