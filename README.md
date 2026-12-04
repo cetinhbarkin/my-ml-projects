@@ -4,15 +4,14 @@ Machine learning projects where each dataset gets its own folder, and the models
 
 ## Projects
 
-| Folder | Dataset | Models |
-|--------|---------|--------|
-| [weather-aus](weather-aus/) | Australian weather observations | <e.g. linear regression> |
+Folder - Dataset - Models 
+[weather-aus](weather-aus/) - Australian weather observations - Logistic Regression
 
 ## About
 
-I'm a computer engineering student learning machine learning. I add a new folder here for each dataset I work on.
+I will update this folder as long as I create models with datasets I've found.
 
 ## Requirements
 
 - Python 3
-- <libraries you import, e.g. pandas, scikit-learn>
+- Modules -> pandas numpy plotly matplotlib seaborn scikit-learn
