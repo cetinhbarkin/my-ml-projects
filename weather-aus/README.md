@@ -49,12 +49,12 @@ weighted avg       0.83      0.84      0.83     17231
 
 ## How to run
 
-# logistic_regression1.py
+### logistic_regression1.py
 1. Put `weatherAUS.csv` in this folder.
 2. install the libraries in requirements-logistic_regression1.txt
 3. Run: `python logistic_regression1.py`
 
-# decision_tree1.py
+### decision_tree1.py
 1. Put `weatherAUS.csv` in this folder.
 2. install the libraries in requirements-decision_tree1.txt
 3. Run: `python decision_tree1.py`
