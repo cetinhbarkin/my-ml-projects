@@ -15,4 +15,4 @@ I will update this folder as long as I create models with datasets.
 ## Requirements
 
 ( They differ in requirements for each file. It will be better to look through each relevant files' requirements. 
-For a file named as file1.py, its requirements named as requirements-file1.txt)
+For a file named as file1.py, its requirements is in requirements-file1.txt)
