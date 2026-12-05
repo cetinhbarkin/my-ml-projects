@@ -21,7 +21,7 @@ Mainly used for models to make them predict whether the tomorrow will rain or no
 | Logistic Regression (1) | 84.76 | 85.21% | 83.93% |
 | Decision Tree (1) | 84.61% | 84.29% | 83.26% |
 
-### Logistic Regression (1) – classification report (test set, 25,974 samples)
+### Logistic Regression (1) – classification report
 
 ```
               precision    recall  f1-score   support
