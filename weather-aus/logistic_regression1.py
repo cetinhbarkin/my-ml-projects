@@ -1,4 +1,3 @@
-#Preprocessing For The Data "usedcars.csv"
 import pandas as pd
 import numpy as np
 import plotly.express as px

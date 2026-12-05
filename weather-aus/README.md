@@ -7,9 +7,13 @@
 
 ## Models
 File - Model - Target Column
-`lr_target_raintomorrow.py` - Logistic Regression Model - `RainTomorrow` |
+`logisticregression1.py` - Logistic Regression Model - `RainTomorrow`
+`decision_tree1.py` - Decision Tree Classifier Model - `RainTomorrow`
 
-## Results
+### Results
+
+## Logistic Regression Model (1)
+
 Validation Accuracy: 85.21%
 Test Accuracy: 83.93%
               precision    recall  f1-score   support
@@ -24,7 +28,32 @@ weighted avg       0.83      0.84      0.83     25974
 Random guess (test): 49.62%
 Always 'No' (test): 77.11%
 
+## Decision Tree Classifier Model (2)
+
+Model Train Score: 0.8461%
+Model Validation Score: 0.8429%
+Model Test Score: 0.8326%
+              precision    recall  f1-score   support
+
+          No       0.86      0.96      0.91     13583
+         Yes       0.72      0.42      0.53      3648
+
+    accuracy                           0.84     17231
+   macro avg       0.79      0.69      0.72     17231
+weighted avg       0.83      0.84      0.83     17231
+
+Random guess (test): 49.62%
+Always 'No' (test): 77.11%
+
+
 ## How to run
+
+# logistic_regression1.py
 1. Put `weatherAUS.csv` in this folder.
-2. Install the libraries: `pip install pandas numpy plotly matplotlib seaborn scikit-learn`
-3. Run: `python lr_target_raintomorrow.py`
+2. install the libraries in requirements-logistic_regression1.txt
+3. Run: `python logistic_regression1.py`
+
+# decision_tree1.py
+1. Put `weatherAUS.csv` in this folder.
+2. install the libraries in requirements-decision_tree1.txt
+3. Run: `python decision_tree1.py`
