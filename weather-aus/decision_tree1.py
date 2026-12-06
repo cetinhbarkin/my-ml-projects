@@ -132,13 +132,13 @@ def main():
 
     model.fit(train_inputs[feature_cols],train_targets)
 
-    val_preds = model.predict(val_inputs[feature_cols])
+    test_preds = model.predict(test_inputs[feature_cols])
 
-    print(f"Model Train Score: {model.score(train_inputs[feature_cols],train_targets):.4f}")
-    print(f"Model Validation Score: {model.score(val_inputs[feature_cols],val_targets):.4f}")
-    print(f"Model Test Score: {model.score(test_inputs[feature_cols],test_targets):.4f}")
+    print(f"Model Train Score: {model.score(train_inputs[feature_cols],train_targets) * 100:.4f}")
+    print(f"Model Validation Score: {model.score(val_inputs[feature_cols],val_targets) * 100:.4f}")
+    print(f"Model Test Score: {model.score(test_inputs[feature_cols],test_targets) * 100:.4f}")
 
-    print(classification_report(val_targets,val_preds))
+    print(classification_report(test_targets,test_preds))
 
     # Creating dummy models' accuracies 
 

@@ -1,18 +1,30 @@
 # my-ml-projects
 
-Machine learning projects where each dataset gets its own folder, and the models I build on it live inside.
+A folder made of my models and projects about machine learning, which they are built with Python and
+scikit-learn. 
+
+Each folder contains one dataset along with what I've done using them and a README with the details and results.
 
 ## Projects
 
-| Folder | Dataset | Models |
-|---|---|---|
-| [weather-aus](weather-aus/) | Australian weather observations | Logistic Regression, Decision Tree |
+| Folder | Task | Models | Target |
+|---|---|---|---|
+| [charges](./charges) | Regression | Linear Regression | `charges` |
+| [weather-aus](./weather-aus) | Classification | Logistic Regression, Decision Tree | `RainTomorrow` |
 
-## About
-
-I will update this folder as long as I create models with datasets.
 
 ## Requirements
 
-( They differ in requirements for each file. It will be better to look through each relevant files' requirements. 
-For a file named as file1.py, its requirements are in requirements-file1.txt)
+Each script has its own requirements, which It's advised To look through each of their requirements. 
+
+E.g For a file named as file1.py, its requirements are in requirements-file1.txt 
+
+## Repo Structure
+Each Dataset Folder Contains:
+- A data I've used
+- At least one project using data.
+- A 'README.md' file that I share the preprocessing steps and model's performance. 
+
+## About
+
+When I do a project or create a model that are relevant with Machine Learning, they will go to the this repository.
