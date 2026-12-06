@@ -1,7 +1,7 @@
 # my-ml-projects
 
 A folder made of my models and projects about machine learning, which they are built with Python and
-scikit-learn. 
+scikit-learn.
 
 Each folder contains one dataset along with what I've done using them and a README with the details and results.
 
@@ -15,7 +15,7 @@ Each folder contains one dataset along with what I've done using them and a READ
 
 ## Requirements
 
-Each script has its own requirements, which It's advised To look through each of their requirements. 
+Each script has its own requirements, which It's advised to look through each of their requirements. 
 
 E.g For a file named as file1.py, its requirements are in requirements-file1.txt 
 
@@ -27,4 +27,4 @@ Each Dataset Folder Contains:
 
 ## About
 
-When I do a project or create a model that are relevant with Machine Learning, they will go to the this repository.
+When I do a project or create a model that are relevant with machine learning, they will go to this repository.
