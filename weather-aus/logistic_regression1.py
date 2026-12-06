@@ -193,10 +193,10 @@ def main():
 
 
     model = LogisticRegression(
-        class_weight={"No": 1, "Yes": 1.25},
-        max_iter=1000,
-        random_state=42
-        )
+            random_state=42,
+            penalty=None,
+            C=100
+            )
     
     
     model.fit(X_train,train_targets)
@@ -237,6 +237,7 @@ def main():
 
         return preds
 
+    predict_and_plot(model, X_train,train_targets, 'Train')
     predict_and_plot(model, X_val, val_targets, 'Validation')
     test_preds = predict_and_plot(model, X_test, test_targets, 'Test')
     print(classification_report(test_targets, test_preds))

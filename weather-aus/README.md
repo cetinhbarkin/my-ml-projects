@@ -14,21 +14,22 @@ File - Model - Target Column
 
 ## Logistic Regression Model (1)
 
-Validation Accuracy: 85.21%
-Test Accuracy: 83.93%
+Train Accuracy: 84.96%
+Validation Accuracy: 85.26%
+Test Accuracy: 84.06%
               precision    recall  f1-score   support
 
-          No       0.87      0.93      0.90     20028
-         Yes       0.70      0.53      0.60      5946
+          No       0.86      0.95      0.90     20028
+         Yes       0.73      0.48      0.58      5946
 
     accuracy                           0.84     25974
-   macro avg       0.78      0.73      0.75     25974
+   macro avg       0.79      0.72      0.74     25974
 weighted avg       0.83      0.84      0.83     25974
 
 Random guess (test): 49.62%
 Always 'No' (test): 77.11%
 
-## Decision Tree Classifier Model (2)
+## Decision Tree Classifier Model (1)
 
 Model Train Score: 0.8461%
 Model Validation Score: 0.8429%
