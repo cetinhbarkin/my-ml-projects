@@ -37,7 +37,7 @@ Test R² : 0.7585
 ### For whichever script, this format is valid. (file_name.py -> use the "file_name")
 
 ```bash
-pip requirements-< file_name >.txt
-python < file_name >.py
+pip install -r requirements-file_name.txt
+python file_name.py
 ```
 

@@ -10,7 +10,7 @@ Each folder contains one dataset along with what I've done using them and a READ
 | Folder | Task | Models | Target |
 |---|---|---|---|
 | [charges](./charges) | Regression | Linear Regression | `charges` |
-| [weather-aus](./weather-aus) | Classification | Logistic Regression, Decision Tree | `RainTomorrow` |
+| [weather-aus](./weather-aus) | Classification | Logistic Regression, Decision Tree, Random Forest | `RainTomorrow` |
 
 
 ## Requirements
