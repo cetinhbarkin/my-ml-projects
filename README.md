@@ -15,7 +15,7 @@ Each folder contains one dataset along with what I've done using them and a READ
 
 ## Requirements
 
-Each script has its own requirements, which It's advised to look through each of their requirements. 
+Each script has its own requirements, which It is advised to look through each of their requirements. 
 
 E.g For a file named as file1.py, its requirements are in requirements-file1.txt 
 
